@@ -1,0 +1,68 @@
+# Alles in Docker starten (App, Vite, Datenbank, phpMyAdmin):
+#   docker compose --profile docker-app up -d
+#
+# Nur Datenbank + phpMyAdmin (Laravel dann lokal mit "composer run dev"):
+#   docker compose up -d
+services:
+  # Laravel-App: http://localhost:8000
+  app:
+    profiles: [docker-app]
+    build: ./docker/php
+    restart: unless-stopped
+    # Richtet beim Start alles ein (Pakete, .env, Schlüssel, Storage-Link,
+    # Migrationen, Beispieldaten) und startet dann den PHP-Server
+    command: sh docker/php/start.sh
+    ports:
+      - 8000:8000
+    volumes:
+      - ./:/var/www/html
+      # Eigenes vendor/ für den Container, getrennt von dem unter Windows.
+      # Über 9.000 Dateien vom Windows-Laufwerk zu lesen macht jede Seite
+      # sonst ca. 2 Sekunden langsam.
+      - vendor:/var/www/html/vendor
+    environment:
+      # Im Container heißt der Datenbank-Host "db" statt 127.0.0.1
+      DB_HOST: db
+    depends_on:
+      - db
+
+  # Vite-Dev-Server für CSS/JS mit Live-Reload: http://localhost:5173
+  vite:
+    profiles: [docker-app]
+    image: node:24
+    working_dir: /var/www/html
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - 5173:5173
+    volumes:
+      - ./:/var/www/html
+      # Eigene node_modules für Linux, getrennt von denen unter Windows
+      - node-modules:/var/www/html/node_modules
+    environment:
+      VITE_IN_DOCKER: "true"
+
+  db:
+    image: mariadb:10.7
+    restart: always
+    ports:
+      - 3306:3306
+    environment:
+      # Werte kommen aus der .env, sonst gelten die Standardwerte
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-secret}
+      MYSQL_DATABASE: ${DB_DATABASE:-laravel}
+    volumes:
+      - db-daten:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 5050:80
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-secret}
+
+volumes:
+  db-daten:
+  node-modules:
+  vendor:

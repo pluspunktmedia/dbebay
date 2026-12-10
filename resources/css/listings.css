@@ -1,0 +1,86 @@
+/* Übersicht der Angebote */
+main h1 {
+    margin: 0 0 24px;
+    font-size: 32px;
+}
+
+.listings-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 252px));
+    gap: 34px;
+}
+
+/* Karte */
+.listing-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--tuerkis);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    color: var(--text);
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.listing-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.listing-card-image {
+    height: 172px;
+    border-bottom: 1px solid #ccc;
+    background: #fff;
+}
+
+.listing-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.listing-card-body {
+    padding: 18px 8px 4px;
+}
+
+.listing-card-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listing-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.listing-card-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--grau);
+    font-size: 16px;
+}
+
+.listing-card-location img {
+    height: 18px;
+}
+
+.listing-card-price {
+    color: var(--tuerkis);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 560px) {
+    .listings-container {
+        grid-template-columns: 1fr;
+    }
+}
