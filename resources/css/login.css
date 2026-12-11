@@ -1,0 +1,33 @@
+/* Login-Seite (türkis) */
+.login-box {
+    max-width: 816px;
+    margin: 0 auto;
+}
+
+.login-box h1 {
+    color: var(--tuerkis);
+}
+
+.login-form {
+    max-width: 456px;
+    margin: 0 auto;
+}
+
+.login-box .auth-button {
+    margin-top: 44px;
+    background: var(--tuerkis);
+}
+
+.login-box .auth-button:hover {
+    background: #169a9a;
+}
+
+.auth-switch {
+    margin: 84px 0 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-switch a {
+    color: var(--rot);
+}

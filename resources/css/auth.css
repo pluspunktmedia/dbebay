@@ -1,0 +1,105 @@
+/* Gemeinsame Styles für Login und Registrierung */
+
+/* grauer Hintergrund über die volle Breite, obwohl main schmaler ist */
+.auth-page {
+    background: #F4F4F4;
+    box-shadow: 0 0 0 100vmax #F4F4F4;
+    clip-path: inset(0 -100vmax);
+    padding: 80px 0;
+    margin: -32px 0; /* Abstand von main ausgleichen, damit kein weißer Rand bleibt */
+}
+
+.auth-box {
+    background: #fff;
+    border: 2px solid var(--tuerkis);
+    border-radius: 8px;
+    padding: 56px 40px 48px;
+    text-align: center;
+}
+
+.auth-box h1 {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.auth-subtitle {
+    margin: 0 0 64px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Zeile: Icon links, Eingabefeld rechts */
+.auth-field {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.auth-field > img {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.auth-field input,
+.input-pair-joined {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--grau);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.auth-field input::placeholder {
+    color: #6B6B6B;
+}
+
+.auth-field input:focus {
+    outline: none;
+    border-color: var(--tuerkis);
+}
+
+/* zwei Eingabefelder nebeneinander (PLZ / Ort) */
+.input-pair {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+}
+
+/* zwei Felder in einer gemeinsamen Pille (Strasse / Hausnummer) */
+.input-pair.input-pair-joined {
+    display: flex;
+    padding: 0;
+}
+
+.input-pair-joined input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.input-pair-joined:focus-within {
+    border-color: var(--tuerkis);
+}
+
+.auth-button {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    height: 41px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -4,3 +4,6 @@
 @import './listings.css';
 @import './flashmessages.css';
 @import './listing-detail.css';
+@import './auth.css';
+@import './login.css';
+@import './register.css';

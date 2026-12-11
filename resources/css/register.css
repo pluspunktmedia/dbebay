@@ -1,0 +1,35 @@
+/* Registrieren-Seite (rot) */
+.register-box {
+    max-width: 876px;
+    margin: 0 auto;
+    border-color: var(--rot);
+}
+
+.register-box h1 {
+    color: var(--rot);
+}
+
+/* zwei Spalten: links Zugangsdaten, rechts Adresse */
+.register-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 64px;
+    max-width: 672px;
+    margin: 0 auto;
+}
+
+.register-box .auth-button {
+    margin-top: 14px;
+    background: var(--rot);
+}
+
+.register-box .auth-button:hover {
+    background: #d9221a;
+}
+
+/* Handy: Spalten untereinander */
+@media (max-width: 700px) {
+    .register-grid {
+        grid-template-columns: 1fr;
+    }
+}

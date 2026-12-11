@@ -4,7 +4,7 @@
             <img src="{{ asset('img/logo.svg') }}" alt="DBEbay">
         </a>
 
-        <form action="{{ route('listings.index') }}" method="GET" class="search">
+        <form action="{{ route('Startseite') }}" method="GET" class="search">
             <label class="search-field">
                 <img src="{{ asset('img/lupe.svg') }}" alt="">
                 <input type="text" name="q" placeholder="Was suchst du?" value="{{ request('q') }}">
@@ -18,7 +18,7 @@
         </form>
 
         <nav class="header-icons">
-            <a href="{{ route('users.login') }}" title="Mein Konto">
+            <a href="{{ route('login') }}" title="Mein Konto">
                 <img src="{{ asset('img/profile.svg') }}" alt="Mein Konto">
             </a>
             <a href="{{ route('listings.create') }}" title="Neues Listing">
